@@ -56,6 +56,7 @@ header {
 
 main {
     color: #FFF;
+    overflow: hidden;
 }
 
 #about,
@@ -65,7 +66,7 @@ main {
 #member {
     margin: 0 auto;
     padding: 150px 0 0;
-    width: calc((1000 / 1440)*100%);
+    width: calc((1024 / 1440)*100%);
 }
 
 h1 {
@@ -111,7 +112,7 @@ h2 {
 
 #hero {
     position: relative;
-    width: 100vw;
+    width: 100%;
     height: 200vh;
 }
     .hero__objes {
@@ -140,7 +141,7 @@ h2 {
                 justify-self: center;
             }
             #hero__obj__movie {
-                width: 100vw;
+                width: 100%;
                 height: 100vh;
                 object-fit: cover;
             }
@@ -165,13 +166,14 @@ h2 {
     padding-left: 50px;
 }
     #overview dl small {
-        font-size: 14px;
+        font-size: 11.5px;
         text-align: right;
     }
 
 #gallery {
     position: relative;
     height: 1000px;
+    overflow: hidden
 }
     .gallery__01,
     .gallery__02,
@@ -307,14 +309,119 @@ h2 {
                 height: auto;
             }
 
-.member__obj {
+#member {
+    padding: 150px 0 200px;
+}
+.member__inner {
+    position: relative;
     margin: 0 auto;
     width: 70%;
-    height: 1300px;
+    height: calc((1300 / 1440)*100%);
 }
     .member__obj img {
         height: auto;
     }
+    .member__text {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+        .accordion {
+            position: absolute;
+            border: 1px solid #cbd5e1;
+            overflow: hidden;
+            width: calc((210 / 740)*100%);
+        }
+        .member__hina {
+            top: 0;
+            left: 0;
+        }
+        .member__ayaka {
+            top: 25%;
+            right: -25%;
+        }
+        .member__souma {
+            top: 60%;
+            right: -15%;
+        }
+        .member__hajime {
+            top: 85%;
+            right: 20%;
+        }
+        .member__kouki {
+            top: 70%;
+            left: -25%;
+        }
+        .member__koutarou {
+            top: 35%;
+            left: -10%;
+        }
+            .accordion_input {
+                position: absolute;
+                opacity: 0;
+                pointer-events: none;
+            }
+                .accordion__title {
+                    padding: 10px 0;
+                    font-weight: bold;
+                    cursor: pointer;
+                    list-style: none;
+                    display: flex;
+                    gap: 10px;
+                    justify-content: space-evenly;
+                    align-items: center;
+                }
+                    .member__link {
+                        pointer-events: none;
+                        cursor: default;
+                        color: inherit;
+                        text-decoration: none;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        width: 100%;
+                    }
+                    .accordion_icon {
+                        font-size: 12px;
+                        transition: transform 0.3s;
+                    }
+                .accordion__contents {
+                    display: grid;
+                    grid-template-rows: 0fr;
+                    transition: grid-template-rows 0.3s;
+                }
+                    .accordion__contents__inner {
+                        overflow: hidden;
+                        opacity: 0;
+                        transform: translateY(-12px);
+                        transition:
+                            opacity 0.25s ease,
+                            transform 0.35s;
+                    }
+                    .accordion__contents__inner a img {
+                        transform: scale(95%);
+                        transition: .3s ease-in-out;
+                    }
+                    .accordion__contents__inner a:hover {
+                        opacity: 1;
+                    }
+                    .accordion__contents__inner a:hover img {
+                        transform: scale(100%);
+                    }
+            .accordion_input:checked ~ .accordion__contents {
+                grid-template-rows: 1fr;
+            }
+
+            .accordion_input:checked ~ .accordion__contents .accordion__contents__inner {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .accordion_input:checked + .accordion__title .accordion_icon {
+                transform: rotate(90deg);
+            }
 
 footer {
     padding: 100px 70px 70px;
@@ -350,28 +457,221 @@ footer {
     }
 
 
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1024px) {
     .view_pc {
         display: none;
     }
 
-    .gallery__01,
-    .gallery__02,
-    .gallery__03 {
-        transform: scale(80%);
+    #gallery {
+        height: 600px;
     }
+        .gallery__01,
+        .gallery__02,
+        .gallery__03 {
+            transform: scale(70%);
+        }
 
     .work02 .work__content__image,
     .work04 .work__content__image,
-    .work05-2 .work__content__image,
+    .work05-1 .work__content__image,
+    .work05-3 .work__content__image,
     .work06 .work__content__image {
         width: auto;
         height: 430px;
     }
         .work02 .work__content__image img,
         .work04 .work__content__image img,
-        .work05-2 .work__content__image img,
+        .work05-1 .work__content__image img,
+        .work05-3 .work__content__image img,
         .work06 .work__content__image img {
             object-fit: cover;
         }
+
+    .accordion {
+        width: calc((200 / 615)*100%);
+    }
+        .member__hina {
+            top: -5%;
+            left: 0;
+        }
+        .member__ayaka {
+            top: 10%;
+            right: -25%;
+        }
+        .member__souma {
+            top: 55%;
+            right: -25%;
+        }
+        .member__hajime {
+            top: 90%;
+            right: 15%;
+        }
+        .member__kouki {
+            top: 85%;
+            left: -15%;
+        }
+        .member__koutarou {
+            top: 40%;
+            left: -15%;
+        }
+}
+
+@media screen and (max-width: 768px) {
+    #about,
+    #overview,
+    #gallery,
+    #exhibit,
+    #member {
+        padding: 50px 0 0;
+        width: calc((300 / 375)*100%);
+    }
+
+    .hero__logos {
+        top: 35%;
+        left: -5%;
+        width: 375px;
+    }
+        .hero__logos__logo {
+            width: 300px;
+        }
+        .hero__logos__subtitle {
+            width: 300px;
+        }
+
+    .about__grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr 1fr;
+    }
+
+    #overview h2 {
+        padding: 0;
+    }
+
+    #overview dl {
+        padding: 30px 0 0;
+        grid-template-columns: 80px 1fr;
+    }
+
+    #gallery {
+        height: 300px;
+    }
+        .gallery__01,
+        .gallery__02,
+        .gallery__03 {
+            transform: scale(30%) translate(-60%, -120%);
+        }
+
+    .exhibit__map {
+        height: 200px;
+    }
+
+    .exhibit__work {
+        margin: 100px 0 0;
+    }
+        .work__heading {
+            flex-wrap: wrap;
+        }
+        .work__content,
+        .work02 .work__content,
+        .work04 .work__content,
+        .work05-2 .work__content,
+        .work06 .work__content {
+            flex-direction: column;
+            gap: 50px;
+        }
+            .work__content__text {
+                width: 100%;
+                padding: 30px 0 0;
+            }
+        .work__content__image {
+            width: 100%;
+        }
+        .work02 .work__content__image,
+        .work04 .work__content__image,
+        .work05-2 .work__content__image,
+        .work06 .work__content__image {
+            padding: 0;
+        }
+        .work02 .work__content__image,
+        .work04 .work__content__image,
+        .work05-1 .work__content__image,
+        .work05-3 .work__content__image,
+        .work06 .work__content__image {
+            height: 100%;
+        }
+            .work__content__image__img {
+                height: 200px;
+            }
+                .work__content__image__img img {
+                    object-fit: cover;
+                }
+    
+    #member {
+        padding: 50px 0 100px;
+    }
+    .accordion {
+        width: calc((100 / 210)*100%);
+    }
+        .member__hina {
+            top: -5%;
+            left: 0;
+        }
+        .member__ayaka {
+            top: 10%;
+            right: -15%;
+        }
+        .member__souma {
+            top: 48%;
+            right: -25%;
+        }
+        .member__hajime {
+            top: 80%;
+            right: 10%;
+        }
+        .member__kouki {
+            top: 65%;
+            left: -15%;
+        }
+        .member__koutarou {
+            top: 30%;
+            left: -10%;
+        }                   
+    .accordion__title {
+        pointer-events: none;
+        cursor: default;
+        padding: 10px 10px;
+    }
+    .member__link {
+        pointer-events: auto;
+        cursor: pointer;
+    }
+    .accordion_input:checked ~ .accordion__contents,
+    .accordion__contents {
+        display: grid;
+        grid-template-rows: 0fr;
+    }
+    .accordion_input:checked ~ .accordion__contents .accordion__contents__inner,
+    .accordion__contents__inner {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    .accordion_input:checked + .accordion__title .accordion_icon {
+        transform: none;
+    }
+
+    footer {
+        padding: 50px 20px 20px;
+        flex-direction: column;
+        align-items: center;
+        height: 150px;
+    }
+    .footer__logos {
+        width: 150px;
+        justify-content: center;
+        align-items: center;
+    }
+    .footer__logos__insta {
+        width: 20px;
+    }
 }

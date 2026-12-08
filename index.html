@@ -13,12 +13,20 @@
 <body>
 
     <header>
-        <nav>
-            <li><a href=""></a></li>
-            <li><a href=""></a></li>
-            <li><a href=""></a></li>
-            <li><a href=""></a></li>
+        <button class="nav__wrap" id="button" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="nav">
+            <ul>
+                <li><a href="#about"><img src="images/about_only.svg" alt=""></a></li>
+                <li><a href="#overview"><img src="images/overview.svg" alt=""></a></li>
+                <li><a href="#exhibit"><img src="images/exhibit.svg" alt=""></a></li>
+                <li><a href="#member"><img src="images/member.svg" alt=""></a></li>
+            </ul>
         </nav>
+        <div class="return_top"><a href="#hero">TOP</a></div>
     </header>
 
     <main>
@@ -28,12 +36,13 @@
                     <div class="hero__logos__logo"><img src="images/logo.svg" alt=""></div>
                     <div class="hero__logos__subtitle"><img src="images/subtitle.svg" alt=""></div>
                 </div>
+                <div class="hero__obj view_pc_tablet"><img src="images/obj.svg" alt=""></div>
                 <video id="hero__obj__movie" muted playsinline preload="auto" src="images/infodesign_kousa.mp4"></video>
             </div>
         </section>
 
         <section id="about">
-            <h1>About KOUSATEN</h1>
+            <h1><img src="images/about.svg" alt=""></h1>
             <div class="about__grid">
                 <p>今回展示するギャラリーで開催されてきたグループ展は、ひとつのテーマに向かってメンバーそれぞれが表現した作品集のような展示が多い印象でした。<br><br>そこで私が考えたのは、「人やスキルが交わった作品は、どんな展示をつくれるだろう？」「自己表現よりも先に、来場者が楽しめることを第一に考えた展示では、なにが起こるだろう？」<br><br>ひたすら来場者を楽しませる展示をつくりたい！<br>交差展は、そこから始まった展示です。<br><br>そう思い立ってから、声をかけまわって、メンバーを一から集めました。メンバーを集める時に注意したことは、人柄はもちろん、それぞれが持つ制作への熱量の大きさ。熱量の差があるグループでの活動はとても難しいからです。</p>
                 <p>そう思い立ってから、声をかけまわって、メンバーを一から集めました。メンバーを集める時に注意したことは、人柄はもちろん、それぞれが持つ制作への熱量の大きさ。熱量の差があるグループでの活動はとても難しいからです。<br><br>メンバーは初対面の人も多かったものの、すぐに打ち解け、そこから約1年間みんなで展示に向き合ってきました。<br><br>リーダーとして気をつけていたことは、メンバー自身も「楽しい」と思いながら制作できること。みんなの熱量が迷子にならないように、話し合うべきことや決めるべきことなどはなるべく丁寧に整理しました。<br><br>メンバー全員が、真剣に向き合ってつくりあげる展示、交差展。</p>
@@ -59,11 +68,11 @@
         </section>
 
         <section id="exhibit">
-            <h1>Exhibit</h1>
+            <h1><img src="images/exhibit.svg" alt=""></h1>
             <div class="exhibit__work work01">
                 <div class="line02"></div>
                 <div class="work__heading">
-                    <div class="work__heading__number">1</div>
+                    <div class="work__heading__number"><img src="images/1.svg" alt=""></div>
                     <h2>交差点</h2>
                     <div class="work__heading__obj">
                         <img src="images/kv01.webp" alt="">
@@ -101,7 +110,7 @@
             <div class="exhibit__work work02">
                 <div class="line02"></div>
                 <div class="work__heading">
-                    <div class="work__heading__number">2</div>
+                    <div class="work__heading__number"><img src="images/2.svg" alt=""></div>
                     <h2>CROSSRISE</h2>
                     <div class="work__heading__obj">
                         <img src="images/kv04.webp" alt="">
@@ -134,7 +143,7 @@
             <div class="exhibit__work work03">
                 <div class="line02"></div>
                 <div class="work__heading">
-                    <div class="work__heading__number">3</div>
+                    <div class="work__heading__number"><img src="images/3.svg" alt=""></div>
                     <h2>yoake / shinkai</h2>
                     <div class="work__heading__obj">
                         <img src="images/kv02.webp" alt="">
@@ -168,7 +177,7 @@
             <div class="exhibit__work work04">
                 <div class="line02"></div>
                 <div class="work__heading">
-                    <div class="work__heading__number">4</div>
+                    <div class="work__heading__number"><img src="images/4.svg" alt=""></div>
                     <h2>ELEVATE THE VIBES</h2>
                     <div class="work__heading__obj">
                         <img src="images/kv05.webp" alt="">
@@ -201,7 +210,7 @@
             <div class="exhibit__work work05-1">
                 <div class="line02"></div>
                 <div class="work__heading">
-                    <div class="work__heading__number">5-1</div>
+                    <div class="work__heading__number"><img src="images/5-1.svg" alt=""></div>
                     <h2>MOVE - TOMOSHIBI</h2>
                     <div class="work__heading__obj">
                         <img src="images/kv01.webp" alt="">
@@ -234,7 +243,7 @@
             <div class="exhibit__work work05-2">
                 <div class="line02"></div>
                 <div class="work__heading">
-                    <div class="work__heading__number">5-2</div>
+                    <div class="work__heading__number"><img src="images/5-2.svg" alt=""></div>
                     <h2>MOVE - OVERLAP</h2>
                     <div class="work__heading__obj">
                         <img src="images/kv01.webp" alt="">
@@ -268,7 +277,7 @@
             <div class="exhibit__work work05-3">
                 <div class="line02"></div>
                 <div class="work__heading">
-                    <div class="work__heading__number">5-3</div>
+                    <div class="work__heading__number"><img src="images/5-3.svg" alt=""></div>
                     <h2>MOVE - NAIKAKU</h2>
                     <div class="work__heading__obj">
                         <img src="images/kv06.webp" alt="">
@@ -301,7 +310,7 @@
             <div class="exhibit__work work06">
                 <div class="line02"></div>
                 <div class="work__heading">
-                    <div class="work__heading__number">6</div>
+                    <div class="work__heading__number"><img src="images/6.svg" alt=""></div>
                     <h2>未来の自分</h2>
                     <div class="work__heading__obj">
                         <img src="images/kv02.webp" alt="">
@@ -333,7 +342,7 @@
             </div>
         </section>
         <section id="member">
-            <h1>Member</h1>
+            <h1><img src="images/member.svg" alt=""></h1>
             <div class="member__inner">
                 <img src="images/obj.svg" alt="">
                 
@@ -443,25 +452,65 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
 <script>
+    const button = document.getElementById("button");
+    const nav = document.getElementById("nav");
+    const navLinks = nav.querySelectorAll("a");
+
+    button.addEventListener("click", () => {
+    const isOpen = button.classList.toggle("is_active");
+    nav.classList.toggle("is_active");
+    document.body.classList.toggle("is_fixed", isOpen);
+    button.setAttribute("aria-expanded", isOpen);
+    });
+
+    navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+        button.classList.remove("is_active");
+        nav.classList.remove("is_active");
+        document.body.classList.remove("is_fixed");
+        button.setAttribute("aria-expanded", "false");
+    });
+    });
+
   gsap.registerPlugin(ScrollTrigger);
 
   const video = document.getElementById("hero__obj__movie");
+  const mm = gsap.matchMedia();
 
   video.onloadedmetadata = function () {
-    gsap.to(video, {
-      currentTime: video.duration,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".hero__objes",
-        start: "top top",
-        end: "bottom bottom",
-        scrub: true,
-        pin: true,
-        anticipatePin: 1,
-        markers: false
-      }
+    mm.add("(min-width: 768px)", () => {
+        gsap.to(video, {
+            currentTime: video.duration,
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".hero__objes",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: true,
+                pin: true,
+                anticipatePin: 1,
+                markers: false
+            }
+        });
     });
   };
+
+  gsap.registerPlugin(ScrollTrigger);
+
+    gsap.fromTo(
+    ".return_top",
+    { opacity: 0 },
+    {
+        opacity: 1,
+        duration: 0.6,
+        ease: "power2.out",
+        scrollTrigger: {
+        start: () => window.innerHeight * 1.8,
+        toggleActions: "play none none reverse",
+        markers: false 
+        }
+    }
+    );
 
 
   document.querySelectorAll('.accordion_input[name="accordion_group"]').forEach((target) => {

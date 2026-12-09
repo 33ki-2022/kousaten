@@ -729,7 +729,6 @@ footer {
             gap: 10px;
         }
             .work__heading__number {
-                width: fit-content;
                 height: 25px;
             }
             .work__heading__obj {

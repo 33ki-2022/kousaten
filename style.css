@@ -435,13 +435,15 @@ h2 {
                         text-decoration: none;
                         display: flex;
                         align-items: center;
-                        justify-content: space-evenly;
+                        justify-content: center;
                         gap: 10px;
                         width: 100%;
                     }
                     .accordion_icon {
-                        font-size: 12px;
-                        transition: transform 0.3s;
+                        width: auto;
+                        height: 15px;
+                        transform: translateY(-2px);
+                        transition: 0.3s ease-in-out;
                     }
                 .accordion__contents {
                     display: grid;
@@ -552,7 +554,7 @@ footer {
         }
 
     .accordion {
-        width: calc((200 / 615)*100%);
+        width: calc((211 / 615)*100%);
     }
         .member__hina {
             top: -5%;
@@ -777,6 +779,7 @@ footer {
     }
     .accordion {
         width: calc((100 / 210)*100%);
+        border: none;
     }
         .member__hina {
             top: -5%;
@@ -784,7 +787,7 @@ footer {
         }
         .member__ayaka {
             top: 10%;
-            right: -15%;
+            right: -30%;
         }
         .member__souma {
             top: 48%;
@@ -795,18 +798,19 @@ footer {
             right: 10%;
         }
         .member__kouki {
-            top: 65%;
-            left: -15%;
+            top: 70%;
+            left: -30%;
         }
         .member__koutarou {
             top: 30%;
-            left: -10%;
+            left: -25%;
         }                   
     .accordion__title {
         pointer-events: none;
         cursor: default;
         padding: 10px 10px;
     }
+
     .member__link {
         pointer-events: auto;
         cursor: pointer;

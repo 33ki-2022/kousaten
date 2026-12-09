@@ -109,6 +109,9 @@ main {
 }
 
 .view_pc_tablet {
+    display: block;
+}
+.view_sp {
     display: none;
 }
 
@@ -579,6 +582,9 @@ footer {
 
 @media screen and (max-width: 768px) {
     .view_pc_tablet {
+        display: none;
+    }
+    .view_sp {
         display: block;
     }
 
@@ -691,7 +697,7 @@ footer {
 
     .about__grid {
         grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr 1fr;
+        grid-template-rows: min-content min-content min-content;
     }
 
     #overview h2 {

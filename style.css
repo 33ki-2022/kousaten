@@ -262,6 +262,27 @@ h2 {
     width: 100%;
     height: auto;
 }
+.exhibit__youtube {
+    width: 100%;
+    height: 150px;
+}
+.exhibit__youtube a {
+    display: block;
+    margin: 0 auto;
+    padding: 20px;
+    width: calc((500 / 1024)*100%);
+    height: auto;
+    border: solid 1px #FFF;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #000;
+    background-color: #FFF;
+    transition: color .3s ease-in-out;
+}
+.exhibit__youtube a:hover {
+    opacity: .8;
+}
 .exhibit__work {
     margin: 150px 0 0;
     width: 100%;
@@ -727,6 +748,9 @@ footer {
 
     .exhibit__map {
         margin: 20px 0;
+    }
+    .exhibit__youtube {
+        height: 100px;
     }
     .exhibit__work {
         margin: 100px 0 0;

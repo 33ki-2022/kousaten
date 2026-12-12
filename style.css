@@ -257,6 +257,11 @@ h2 {
         left: 0;
     }
 
+.exhibit__map {
+    margin: 50px 0;
+    width: 100%;
+    height: auto;
+}
 .exhibit__work {
     margin: 150px 0 0;
     width: 100%;
@@ -720,6 +725,9 @@ footer {
             transform: scale(30%) translate(-60%, -120%);
         }
 
+    .exhibit__map {
+        margin: 20px 0;
+    }
     .exhibit__work {
         margin: 100px 0 0;
     }

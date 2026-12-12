@@ -15,11 +15,17 @@
 <body>
 
     <header>
+        <button id="music-toggle">
+            MUSIC <span id="music-status">OFF</span>
+        </button>
+        <audio id="bgm" src="images/CROSSRISE.wav" loop></audio>
+
         <button class="nav__wrap" id="button" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
         </button>
+
         <nav id="nav">
             <ul>
                 <li><a href="#about"><img src="images/about_only.svg" alt=""></a></li>
@@ -581,6 +587,26 @@
     });
 
     draggablePattern('patternRect_Rotatable', 'tilePattern_Rotatable', 300, 150, 'horizontalLockSwitch', null);
+
+    const bgm = document.getElementById("bgm");
+    const button2 = document.getElementById("music-toggle");
+    const status = document.getElementById("music-status");
+
+    button2.addEventListener("click", async () => {
+
+    if (bgm.paused) {
+        try {
+        await bgm.play();
+        status.textContent = "ON";
+        } catch (error) {
+        console.error("音楽を再生できませんでした", error);
+        }
+    } else {
+        bgm.pause();
+        status.textContent = "OFF";
+    }
+
+    });
 </script>
 
 </html>

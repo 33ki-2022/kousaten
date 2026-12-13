@@ -44,7 +44,7 @@
                     <div class="hero__logos__logo"><img src="images/logo.svg" alt=""></div>
                     <div class="hero__logos__subtitle"><img src="images/subtitle.svg" alt=""></div>
                 </div>
-                <div class="hero__obj view_sp"><img src="images/obj.svg" alt=""></div>
+                <!-- <div class="hero__obj view_sp"><img src="images/obj.svg" alt=""></div> -->
                 <video id="hero__obj__movie" muted playsinline preload="auto" src="images/infodesign_kousa.mp4"></video>
             </div>
         </section>
@@ -511,7 +511,6 @@
   const mm = gsap.matchMedia();
 
   video.onloadedmetadata = function () {
-    mm.add("(min-width: 768px)", () => {
         gsap.to(video, {
             currentTime: video.duration,
             ease: "none",
@@ -525,8 +524,7 @@
                 markers: false
             }
         });
-    });
-  };
+    };
 
   gsap.registerPlugin(ScrollTrigger);
 

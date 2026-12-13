@@ -713,19 +713,15 @@ footer {
         padding: 100px 0 0;
         width: calc((300 / 375)*100%);
     }
-
-    video {
-        display: none;
-    }
-
-    #hero {
-        height: 100vh;
+    #hero__obj__movie {
+        height: 60vh;
+        transform: translateY(25%);
     }
     .hero__objes {
         height: 100%;
     }
         .hero__logos {
-            top: 60%;
+            top: 30%;
             left: -5%;
             width: 375px;
             gap: 0;

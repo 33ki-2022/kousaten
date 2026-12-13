@@ -505,53 +505,58 @@
     });
     });
 
-  gsap.registerPlugin(ScrollTrigger);
+  
+gsap.registerPlugin(ScrollTrigger);
 
-  const video = document.getElementById("hero__obj__movie");
-  const mm = gsap.matchMedia();
+const video = document.getElementById("hero__obj__movie");
+const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
-  video.addEventListener("loadeddata", async () => {
-    try {
-        await video.play();
-        video.pause();
-        video.currentTime = 0;
-    } catch (error) {
-        console.log("動画の読み込みに失敗しました", error);
-    }
-    });
+async function initScrollVideo() {
 
-  video.onloadedmetadata = function () {
-        gsap.to(video, {
-            currentTime: video.duration,
-            ease: "none",
-            scrollTrigger: {
-                trigger: ".hero__objes",
-                start: "top top",
-                end: "bottom bottom",
-                scrub: true,
-                pin: true,
-                anticipatePin: 1,
-                markers: false
-            }
-        });
-    };
+    if (isMobile) {
+        video.style.pointerEvents = "none";
 
-  gsap.registerPlugin(ScrollTrigger);
+        try {
+            await video.play();
 
-    gsap.fromTo(
-    ".return_top",
-    { opacity: 0 },
-    {
-        opacity: 1,
-        duration: 0.6,
-        ease: "power2.out",
-        scrollTrigger: {
-        start: () => window.innerHeight * 1.8,
-        toggleActions: "play none none reverse",
-        markers: false 
+            await new Promise(resolve => {
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(resolve);
+                });
+            });
+
+            video.pause();
+            video.currentTime = 0;
+
+        } catch (error) {
+            console.log("動画の初期読み込みに失敗しました", error);
         }
     }
-    );
+
+    gsap.to(video, {
+        currentTime: video.duration,
+        ease: "none",
+        scrollTrigger: {
+            trigger: ".hero__objes",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+            pin: true,
+            anticipatePin: 1,
+            markers: false
+        }
+    });
+
+}
+
+    if (video.readyState >= 1) {
+        initScrollVideo();
+    } else {
+        video.addEventListener("loadedmetadata", initScrollVideo, {
+            once: true
+        });
+    }
+
 
 
   document.querySelectorAll('.accordion_input[name="accordion_group"]').forEach((target) => {

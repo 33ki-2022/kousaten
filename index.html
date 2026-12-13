@@ -45,7 +45,7 @@
                     <div class="hero__logos__subtitle"><img src="images/subtitle.svg" alt=""></div>
                 </div>
                 <!-- <div class="hero__obj view_sp"><img src="images/obj.svg" alt=""></div> -->
-                <video id="hero__obj__movie" muted playsinline autoplay preload="auto" src="images/infodesign_kousa.mp4"></video>
+                <video id="hero__obj__movie" muted playsinline preload="auto" src="images/infodesign_kousa.mp4"></video>
             </div>
         </section>
 
@@ -509,6 +509,16 @@
 
   const video = document.getElementById("hero__obj__movie");
   const mm = gsap.matchMedia();
+
+  video.addEventListener("loadeddata", async () => {
+    try {
+        await video.play();
+        video.pause();
+        video.currentTime = 0;
+    } catch (error) {
+        console.log("動画の読み込みに失敗しました", error);
+    }
+    });
 
   video.onloadedmetadata = function () {
         gsap.to(video, {

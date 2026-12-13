@@ -44,8 +44,7 @@
                     <div class="hero__logos__logo"><img src="images/logo.svg" alt=""></div>
                     <div class="hero__logos__subtitle"><img src="images/subtitle.svg" alt=""></div>
                 </div>
-                <!-- <div class="hero__obj view_sp"><img src="images/obj.svg" alt=""></div> -->
-                <video id="hero__obj__movie" muted playsinline preload="auto" src="images/infodesign_kousa.mp4"></video>
+                <video id="hero__obj__movie" muted playsinline preload="auto"  data-pc="images/infodesign_kousa.mp4" data-sp="images/infodesign_kousa_sp.mp4"></video>
             </div>
         </section>
 
@@ -505,58 +504,49 @@
     });
     });
 
-  
-gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger);
 
-const video = document.getElementById("hero__obj__movie");
-const isMobile = window.matchMedia("(max-width: 767px)").matches;
+  const video = document.getElementById("hero__obj__movie");
+  const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    video.src = isMobile
+        ? video.dataset.sp
+        : video.dataset.pc;
 
-async function initScrollVideo() {
+    video.load();
+  const mm = gsap.matchMedia();
 
-    if (isMobile) {
-        video.style.pointerEvents = "none";
-
-        try {
-            await video.play();
-
-            await new Promise(resolve => {
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(resolve);
-                });
-            });
-
-            video.pause();
-            video.currentTime = 0;
-
-        } catch (error) {
-            console.log("動画の初期読み込みに失敗しました", error);
-        }
-    }
-
-    gsap.to(video, {
-        currentTime: video.duration,
-        ease: "none",
-        scrollTrigger: {
-            trigger: ".hero__objes",
-            start: "top top",
-            end: "bottom bottom",
-            scrub: true,
-            pin: true,
-            anticipatePin: 1,
-            markers: false
-        }
-    });
-
-}
-
-    if (video.readyState >= 1) {
-        initScrollVideo();
-    } else {
-        video.addEventListener("loadedmetadata", initScrollVideo, {
-            once: true
+  video.onloadedmetadata = function () {
+        gsap.to(video, {
+            currentTime: video.duration,
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".hero__objes",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: true,
+                pin: true,
+                anticipatePin: 1,
+                markers: false
+            }
         });
-    }
+    };
 
+  gsap.registerPlugin(ScrollTrigger);
+
+    gsap.fromTo(
+    ".return_top",
+    { opacity: 0 },
+    {
+        opacity: 1,
+        duration: 0.6,
+        ease: "power2.out",
+        scrollTrigger: {
+        start: () => window.innerHeight * 1.8,
+        toggleActions: "play none none reverse",
+        markers: false 
+        }
+    }
+    );
 
 
   document.querySelectorAll('.accordion_input[name="accordion_group"]').forEach((target) => {

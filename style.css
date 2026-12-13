@@ -290,6 +290,7 @@ h2 {
     width: calc((500 / 1024)*100%);
     height: auto;
     border: solid 1px #FFF;
+    font-size: 14px;
     border-radius: 10px;
     text-align: center;
     text-decoration: none;

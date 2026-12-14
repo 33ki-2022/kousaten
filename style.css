@@ -63,7 +63,7 @@ header {
         background: #000;
         color: #fff;
         border: 1px solid #fff;
-        font-size: 12px;
+        font-size: 14px;
         letter-spacing: 0.1em;
         cursor: pointer;
         }
@@ -227,14 +227,14 @@ h2 {
     gap: 20px;
 }
     .about__grid p {
-        font-size: 14px;
+        font-size: clamp(14px, calc((14 / 1440)*100vw), 20px);
     }
 
 #overview h2 {
     padding: 0 0 50px 250px;
 }
 #overview dl {
-    font-size: 14px;
+    font-size: clamp(14px, calc((14 / 1440)*100vw), 20px);
     display: grid;
     grid-template-columns: 200px 1fr;
     row-gap: 30px;
@@ -290,7 +290,7 @@ h2 {
     width: calc((500 / 1024)*100%);
     height: auto;
     border: solid 1px #FFF;
-    font-size: 14px;
+    font-size: clamp(14px, calc((14 / 1440)*100vw), 20px);
     border-radius: 10px;
     text-align: center;
     text-decoration: none;
@@ -373,6 +373,9 @@ h2 {
         .work06 .work__content__text {
             padding: 0;
         }
+            .work__content__text__caption {
+                font-size: clamp(14px, calc((14 / 1440)*100vw), 20px);
+            }
             .work__content__text__other {
                 display: flex;
                 flex-direction: column;
